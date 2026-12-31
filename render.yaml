@@ -1,0 +1,23 @@
+# Render Blueprint for the API. See docs/deployment.md.
+services:
+  - type: web
+    name: briefready-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
+      # Render asks for these when the Blueprint is created. They are never stored in Git.
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
