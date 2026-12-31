@@ -10,7 +10,7 @@ from app.engine.catalog import CAPABILITIES, EDGES, GROUPS, SUGGESTED
 from app.engine.impact import Link, Node
 from app.models import Dependency, GraphNode, Project, Requirement, now
 
-COLUMN, ROW = 270, 116
+COLUMN, ROW = 256, 112
 
 
 def load(db: Session, project_id: uuid.UUID) -> tuple[list[GraphNode], list[Dependency]]:
