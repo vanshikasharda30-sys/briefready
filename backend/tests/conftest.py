@@ -12,7 +12,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import text
+from sqlalchemy import create_engine, text
 
 from app.config import get_settings
 from app.db import SessionLocal, engine
@@ -27,6 +27,11 @@ HEADERS = {"X-BriefReady": "1"}
 @pytest.fixture(scope="session", autouse=True)
 def database():
     assert "test" in engine.url.database, "refusing to wipe a database that is not a test database"
+    admin = create_engine(engine.url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    with admin.connect() as c:
+        if not c.scalar(text("SELECT 1 FROM pg_database WHERE datname = :name"), {"name": engine.url.database}):
+            c.execute(text(f'CREATE DATABASE "{engine.url.database}"'))
+    admin.dispose()
     with engine.begin() as c:
         c.execute(text("DROP SCHEMA public CASCADE"))
         c.execute(text("CREATE SCHEMA public"))

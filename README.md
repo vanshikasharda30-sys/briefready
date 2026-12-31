@@ -131,6 +131,8 @@ Interactive docs run at http://localhost:8000/api/docs. See [docs/api-documentat
 
 ## Testing instructions
 
+Backend tests need PostgreSQL running. They create and use their own database, `briefready_test`, and never touch your data.
+
 ```bash
 cd backend
 uv run ruff check .
