@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* BriefReady: ink on cool paper, with one highlighter. Yellow is reserved for the client's own words. */
+@theme {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #15181e;
+  --color-ink-soft: #2b303a;
+  --color-muted: #5b6270;
+  --color-faint: #858c99;
+  --color-line: #dfe3e9;
+  --color-paper: #f4f6f8;
+  --color-card: #ffffff;
+  --color-mark: #ffe94a;
+  --color-mark-soft: #fff5ad;
+  --color-confirmed: #14704a;
+  --color-confirmed-soft: #e1f3ea;
+  --color-pending: #2f5fd0;
+  --color-pending-soft: #e6edfc;
+  --color-unclear: #a34a07;
+  --color-unclear-soft: #fdebdb;
+  --color-missing: #4a5568;
+  --color-missing-soft: #e8ebf0;
+  --color-conflict: #b4232c;
+  --color-conflict-soft: #fbe5e6;
+  --color-simulated: #7336a8;
+  --color-simulated-soft: #f2e9fa;
+  --shadow-card: 0 1px 2px rgb(21 24 30 / 0.05);
+  --shadow-lift: 0 12px 32px -8px rgb(21 24 30 / 0.18);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: 0.9375rem; line-height: 1.55; }
+  h1, h2, h3 { @apply font-semibold tracking-tight; text-wrap: balance; }
+  button:not(:disabled), select, summary, [type="checkbox"], [type="radio"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-pending); outline-offset: 2px; }
+  [type="checkbox"], [type="radio"] { accent-color: var(--color-ink); }
+  dialog { margin: auto; }
+}
+
+@utility field {
+  @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-ink placeholder:text-faint focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10;
+}
+@utility card { @apply rounded-xl border border-line bg-card shadow-card; }
+@utility quote { @apply box-decoration-clone bg-mark-soft px-1 py-0.5 text-ink; }
+
+/* React Flow, restyled to match */
+.react-flow { --xy-background-color: transparent; }
+.react-flow__handle { width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--color-faint); }
+.react-flow__handle:hover { border-color: var(--color-ink); background: var(--color-mark); }
+.react-flow__node:focus-visible { outline: 2px solid var(--color-pending); outline-offset: 3px; border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
