@@ -17,6 +17,9 @@ services:
       # Render asks for these when the Blueprint is created. They are never stored in Git.
       - key: DATABASE_URL
         sync: false
+      # Optional: the plain database password. Overrides the one in DATABASE_URL.
+      - key: DATABASE_PASSWORD
+        sync: false
       - key: ALLOWED_ORIGINS
         sync: false
       - key: OPENAI_API_KEY

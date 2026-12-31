@@ -104,6 +104,7 @@ Without Docker, use any PostgreSQL 16 database and set `DATABASE_URL` in `backen
 | Variable | Where | Default | Purpose |
 | --- | --- | --- | --- |
 | `DATABASE_URL` | backend | local database | PostgreSQL connection string |
+| `DATABASE_PASSWORD` | backend | empty | Optional. Plain password, used instead of the one in `DATABASE_URL` |
 | `OPENAI_API_KEY` | backend | empty | Optional. Turns on live AI for users who agree |
 | `OPENAI_MODEL` | backend | `gpt-5.4-mini` | Any model with structured outputs |
 | `COOKIE_SECURE` | backend | `false` | Set to `true` when served over HTTPS |

@@ -60,6 +60,24 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    services: *postgres
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t briefready-api backend
+      - name: Start the production image the way Render does
+        env:
+          PGPASSWORD: briefready
+          # Throwaway value for this job, full of characters that break unencoded URLs.
+          TRICKY: "p@ss:w/rd#1%41?&[x]"
+        run: |
+          psql -h localhost -U briefready -v pw="$TRICKY" <<< "CREATE ROLE app LOGIN PASSWORD :'pw'; CREATE DATABASE app OWNER app;"
+          docker run -d --name api --network host -e PORT=10000 -e ENVIRONMENT=production -e COOKIE_SECURE=true \
+            -e DATABASE_URL='postgresql://app:[YOUR-PASSWORD]@127.0.0.2:5432/app' -e DATABASE_PASSWORD="$TRICKY" briefready-api
+          for i in $(seq 30); do curl -sf localhost:10000/api/health && break; sleep 1; done
+          docker logs api
+          test "$(curl -s localhost:10000/api/health)" = '{"status":"ok"}'
+      - name: A wrong password stops the start with a clear message
+        run: |
+          if docker run --rm --network host -e DATABASE_URL='postgresql://app:wrong@127.0.0.1:5432/app' briefready-api > out.txt 2>&1; then exit 1; fi
+          cat out.txt
+          grep -q "refused the password" out.txt
