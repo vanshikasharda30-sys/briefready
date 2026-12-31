@@ -42,3 +42,16 @@ The same checks, plus a start of the production Docker image against PostgreSQL,
 - Screen readers.
 - Load or performance.
 - A deployed copy.
+
+## Known detection mistakes
+
+On 31 December 2026 we ran ten varied messages through the rule engine by hand to look for weaknesses. The [project document](project-document.md#4-what-we-measured-before-planning) lists the mistakes. No automated test covers them yet.
+
+## Planned for Round 3
+
+Not done yet:
+
+- A labelled set of short, detailed, informal and confusing messages, with expected results written by two people first.
+- An accuracy report for rules alone, AI alone and both together. Goals: no made-up confirmed items, and at least 80% of missing details found.
+- Runs against the real OpenAI service.
+- Tests for finished briefs, share links and expiry.

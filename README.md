@@ -11,6 +11,8 @@ BriefReady takes a client's message and separates what they actually said from w
 
 One rule shapes the whole product: **a guess can never become a requirement.** Only items backed by the client's own words can be approved. The API checks this, and so does the database.
 
+> **For judges:** the [project document](docs/project-document.md) explains current features, architecture and the Round 3 roadmap in one place.
+
 ## Problem statement
 
 > "I need a premium e-commerce website for my clothing brand. It should look modern and be ready as soon as possible."
@@ -18,6 +20,8 @@ One rule shapes the whole product: **a guess can never become a requirement.** O
 Only one thing here is settled: it is an online shop for a clothing brand. "Premium", "modern" and "as soon as possible" mean different things to different people, and payments, delivery, refunds and budget are not mentioned. Teams often fill those gaps with assumptions and find out late. When the client later says "let customers order on WhatsApp", the effect on stock, tracking and the cart is easy to miss.
 
 ## Key features
+
+These work today, using the built-in rule engine.
 
 | Module | What it does |
 | --- | --- |
@@ -156,10 +160,20 @@ npm run test:e2e
 
 Actual results are in [docs/testing.md](docs/testing.md).
 
+## Round 3 roadmap: planned, not implemented
+
+| Improvement | What it will add | What exists today |
+| --- | --- | --- |
+| Smarter requirement detection | Typos, chat shorthand, more ways to state budgets and dates, and opinions the client rejects. Accuracy measured on a test set | A rule engine that handles clear English messages |
+| AI-powered analysis | Live, measured analysis that uses context and works together with the rules | OpenAI code with consent, checks and fallback, tested only against a stand-in |
+| Interactive project brief | One guided flow to review, answer questions, edit and share a final brief | Editing, client answers and PDF export on separate pages |
+
+The approach, files and database changes are in the [project document](docs/project-document.md#5-round-3-roadmap).
+
 ## Known limitations
 
 - **The live OpenAI path has not been run against the real OpenAI service.** It is tested against a local stand-in only. Try it with your own key before relying on it.
-- The rule engine reads English and looks for known words. It knows online shops best and will miss unusual requests.
+- The rule engine reads English and looks for known words. It knows online shops best and will miss unusual requests, typos and chat shorthand. It can also mark an opinion the client rejects as confirmed, so read the quotation before approving. [Measured examples](docs/project-document.md#4-what-we-measured-before-planning).
 - There is no email verification or password reset yet, because no email service is connected.
 - Rate limits are kept in memory per API process. Behind a hosting proxy, sign-up and demo limits are shared by all visitors.
 - Each project belongs to one account. There is no team sharing.
@@ -168,4 +182,4 @@ Actual results are in [docs/testing.md](docs/testing.md).
 
 ## More documentation
 
-[Architecture](docs/architecture.md) · [API](docs/api-documentation.md) · [Database](docs/database-schema.md) · [Testing](docs/testing.md) · [Deployment](docs/deployment.md) · [User feedback](docs/user-feedback.md) · [Team contributions](docs/team-contributions.md)
+[Project document](docs/project-document.md) · [Architecture](docs/architecture.md) · [API](docs/api-documentation.md) · [Database](docs/database-schema.md) · [Testing](docs/testing.md) · [Deployment](docs/deployment.md) · [User feedback](docs/user-feedback.md) · [Team contributions](docs/team-contributions.md)

@@ -133,3 +133,19 @@ curl -b cookies.txt http://localhost:8000/api/dashboard
 | Method | Path | Purpose | Input |
 | --- | --- | --- | --- |
 | GET | `/api/health` | Checks the API and database. |  |
+
+## Planned for Round 3
+
+These routes do not exist yet. They belong to the interactive project brief. See the [project document](project-document.md#improvement-3-interactive-project-brief).
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `…/briefs` | Create a draft brief |
+| GET | `…/briefs` | List briefs |
+| PATCH | `…/briefs/{brief_id}` | Edit a draft |
+| POST | `…/briefs/{brief_id}/finish` | Save a fixed copy |
+| GET | `…/briefs/{brief_id}/export.pdf` | Download it |
+| POST, DELETE | `…/briefs/{brief_id}/share` | Create or switch off a read-only link |
+| GET | `/api/shared/{token}` | Read a shared brief |
+
+The other two improvements add no routes. AI-powered analysis would add fields to existing requirement responses.

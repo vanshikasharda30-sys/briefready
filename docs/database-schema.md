@@ -341,3 +341,15 @@ Activity log.
 | `detail` | jsonb |  |
 | `id` | uuid | primary key |
 | `created_at` | timestamp with time zone |  |
+
+## Planned for Round 3
+
+None of this exists in the database yet. Each change needs a new Alembic migration.
+
+| Change | For | Purpose |
+| --- | --- | --- |
+| `requirements.engine`, `requirements.reason` | AI-powered analysis | Whether AI, rules or both found an item, and why |
+| New table `analysis_runs` | AI-powered analysis | Saved results, time, token counts and outcome |
+| New table `project_briefs` | Interactive project brief | Draft and finished briefs, with a hashed share token and expiry date |
+
+Smarter requirement detection needs no database change.

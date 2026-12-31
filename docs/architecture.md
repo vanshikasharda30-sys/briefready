@@ -76,3 +76,15 @@ A proposal remembers the project revision it was based on. If the project has ch
 - Live AI needs both a server key and the user's agreement for that project. Demo workspaces never use it.
 - API keys exist only on the backend. Logs record error types, not client text.
 - Deleting a project or account removes its data through database cascades.
+
+## Planned for Round 3
+
+Not implemented yet. The full plan is in the [project document](project-document.md#5-round-3-roadmap).
+
+| Improvement | Effect on this architecture |
+| --- | --- |
+| Smarter requirement detection | Changes inside `backend/app/engine` only. Text is cleaned before matching, with a map back to the client's original characters |
+| AI-powered analysis | `backend/app/ai` combines AI and rule results instead of choosing one. The quotation checks stay the same |
+| Interactive project brief | A new `briefs` service and router, a guided page, and a public read-only page |
+
+What will not change: AI cannot approve anything, impact detection stays in code, and simulated text stays separate.
